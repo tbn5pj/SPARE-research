@@ -1,0 +1,9 @@
+# Install the torch==2.6.0 CUDA wheel before this file. Use FLA base dependencies.
+torch==2.6.0
+triton==3.2.0
+transformers==5.9.0
+accelerate==1.13.0
+safetensors==0.7.0
+huggingface-hub==1.16.4
+einops==0.8.2
+flash-linear-attention @ git+https://github.com/fla-org/flash-linear-attention.git@3995fd79a49210e1f1cb0b90b3bf3df9fef63707

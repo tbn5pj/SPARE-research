@@ -1,0 +1,114 @@
+{
+  "paper": "https://arxiv.org/abs/2611.07552v3",
+  "precision": {
+    "parameters": "bfloat16",
+    "recurrent_state": "float32"
+  },
+  "write_compensation": false,
+  "state_pca": {
+    "calibration_population": "WikiText-103 raw train, first 256 eligible documents in shard 0",
+    "train_arrow_sha256": "0c22278eac8186f5dd6060fcf84e4bcb4aa2266c51c77a279169764814f9a99e",
+    "windows": 256,
+    "tokens_per_window": 512,
+    "snapshot_tokens": [
+      128,
+      256,
+      512
+    ],
+    "prefill_chunk": 128,
+    "moments": "uncentered Gram sums, FP32 products and FP64 accumulation",
+    "heterogeneous_score": "mean of per-snapshot normalized squared singular energies",
+    "minimum_head_rank": 8
+  },
+  "olmo": {
+    "revision": "4f1cc566f9fdf3ce68da2ab6a788a83d89896dcf",
+    "state_basis_sha256": "81c8041918d2de8b36156dc7fd66bc654028076ef9dacc2664fd3f00569e7a19",
+    "rank_map_sha256": {
+      "H24": "dc1a482109044a827132db66a9fecf254c9a41509e5031a6d95073a7425bcc64",
+      "U24": "be7a9df3797b63cd7491946b22c42d979999991c0c6ddce39314c72d1970d5af"
+    },
+    "total_rank": 17280,
+    "state_bytes_dense": 53084160,
+    "state_bytes_fourfold": 13271040
+  },
+  "granite": {
+    "revision": "4b4faa80c56f74d6fbd8ff305646aa32dd53d600",
+    "state_basis_sha256": "ca2a2aff89d9693a75a3c0c930d23d23a818a82b48a53941341aeead61c693b9",
+    "rank_map_sha256": {
+      "H32": "d586c55a42762b3b328a77d018c3e772663dcc70c46c106e459687a45d35b593",
+      "U32": "f8457cc0d174ec080cbb3aadc3091a896d927c80671508010551644ad33ac8e4"
+    },
+    "total_rank": 147456,
+    "state_bytes_dense": 150994944,
+    "state_bytes_fourfold": 37748736
+  },
+  "ruler_olmo": {
+    "revision": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+    "context_budgets": [
+      4096,
+      16384,
+      32768,
+      65536
+    ],
+    "seed_rule": "seed base plus the zero-based context index",
+    "samples_per_task_and_budget": 128,
+    "task_seed_and_generation_cap": {
+      "niah_single_2": [
+        286000,
+        128
+      ],
+      "niah_multikey_1": [
+        282500,
+        128
+      ],
+      "niah_multivalue": [
+        282600,
+        128
+      ],
+      "vt": [
+        286300,
+        30
+      ],
+      "cwe": [
+        286400,
+        120
+      ],
+      "qa_1": [
+        286500,
+        32
+      ]
+    },
+    "batch": 1,
+    "template": "base",
+    "prefill_chunk": 1024
+  },
+  "contains": {
+    "source_revision": "7490f22bda3e38dc057bcbaffe6bdb09b4d475e6",
+    "tasks": [
+      "swde",
+      "squad_completion",
+      "fda",
+      "triviaqa",
+      "nq",
+      "drop"
+    ],
+    "context_tokens": 2048,
+    "crop_answer_reserve": 50,
+    "max_generated_tokens": 48,
+    "termination": [
+      "eos",
+      "newline",
+      "cap"
+    ]
+  },
+  "systems_protocol": {
+    "published_reference_hardware": "NVIDIA A100 40GB",
+    "visible_device_count": {
+      "olmo": 1,
+      "granite": 4
+    },
+    "prefix_tokens": 128,
+    "decode_steps": 64,
+    "decode_backend": "CUDA Graph"
+  }
+}

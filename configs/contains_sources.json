@@ -1,0 +1,38 @@
+{
+  "based-swde-v2": {
+    "repository": "hazyresearch/based-swde-v2",
+    "revision": "27f0223028a5d1ce174011051d3d22a5fafda830",
+    "sha256": "5a23577a07a8318667d0f1d353a46dda7716c7d60af6a1c8e676b2c56397980a",
+    "filename": "data/validation-00000-of-00001.parquet"
+  },
+  "based-fda": {
+    "repository": "hazyresearch/based-fda",
+    "revision": "42569d301e12fbcf8d5a69e04e892aa013e20314",
+    "sha256": "8be771261b43c826e39525697ca6b2d84102e5034066781221f171504c1a2542",
+    "filename": "data/validation-00000-of-00001.parquet"
+  },
+  "based-squad": {
+    "repository": "hazyresearch/based-squad",
+    "revision": "d152c14c2d7d8d5114db4cb1306eee547bdbb5a7",
+    "sha256": "a97003a58c17f401670ef1f86991a4b64da56ed13096425423d36641370d0248",
+    "filename": "data/validation-00000-of-00001.parquet"
+  },
+  "based_triviaqa": {
+    "repository": "hazyresearch/based_triviaqa",
+    "revision": "5c39988c6a2b8d71b39582b469dec5f21d255666",
+    "sha256": "660a6c4c9872a6a7bd820d36b1eb189e7a83e3c7a354d3e51f7e703c7cf9cfbe",
+    "filename": "data/validation-00000-of-00001.parquet"
+  },
+  "based_nq_2048": {
+    "repository": "hazyresearch/based_nq_2048",
+    "revision": "d3338c4e6d8ead085e20b880376ff83399f5a0dc",
+    "sha256": "6ff0096087092c51068b7608f1779f00a899cc8b8895146d3fca0c131af59d1f",
+    "filename": "data/validation-00000-of-00001.parquet"
+  },
+  "based_drop": {
+    "repository": "hazyresearch/based_drop",
+    "revision": "ad796806f1b90189fa5728ae8c25830707e47864",
+    "sha256": "f8ce7cad13065d838fe7c30736804c308f2585ab5605a102575f4688416ea11f",
+    "filename": "data/validation-00000-of-00001.parquet"
+  }
+}

@@ -1,0 +1,5 @@
+include README.md THIRD_PARTY_NOTICES.md requirements-cuda.txt
+recursive-include configs *.json
+recursive-include docs *.md
+recursive-include notices *
+recursive-include tests *.py

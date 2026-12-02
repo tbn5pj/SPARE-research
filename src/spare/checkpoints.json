@@ -1,0 +1,33 @@
+{
+  "olmo": {
+    "revision": "4f1cc566f9fdf3ce68da2ab6a788a83d89896dcf",
+    "sha256": {
+      "model.safetensors": "40e654fdc9d971ec2dcaad712ebe79c01e648804bce084894e6bbbc090842aeb",
+      "config.json": "00bdf5c713c1be5c10498de8e248b6a47e132e0c3636b1c7015b4dc55ebe568e",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "tokenizer_config.json": "ffa5b2cfee6e73d5dc0a7d3b7e02eb6ed60a491dd782f2bd8ad2b4659b2aafc6"
+    }
+  },
+  "granite": {
+    "revision": "4b4faa80c56f74d6fbd8ff305646aa32dd53d600",
+    "sha256": {
+      "model-00001-of-00014.safetensors": "22cdb9955764879404d1cbbd744520ec53c7986bf9c3e760533796ed8131ace4",
+      "model-00002-of-00014.safetensors": "e11b406e444df0be6c34eeb2fd4352478a8c512b7e63934b31621d02f611123c",
+      "model-00003-of-00014.safetensors": "1c159dabf6acc53763935a03435fd13d6e34fdcd8d5aacdfc87f6f45c0cb94f4",
+      "model-00004-of-00014.safetensors": "f56db2d9910619adece710cce488ab1809aac152274d1b9c469246bc4c013ad9",
+      "model-00005-of-00014.safetensors": "043bf16b004cb7a837aeea7805736940f6778f7f9eada8ceb0209086c022a1c4",
+      "model-00006-of-00014.safetensors": "9739029ca98cbab6038feb8dcc0b05883c0ba994aaba1d24c4bade08f4b8bece",
+      "model-00007-of-00014.safetensors": "6923892e50ded8070735cec45508a55640039f3e3f01ece3d6f322ce8db55f20",
+      "model-00008-of-00014.safetensors": "15e1a862fb9693f6d00ca07f38192393dd2cb1a413bfdb3de5e1b57efc2dafb3",
+      "model-00009-of-00014.safetensors": "7c04b55d66236d1e5995bb16e8df03fdf4fd6f6302ec693136f601a253417744",
+      "model-00010-of-00014.safetensors": "f6cd5063fbb77f96a44805f5c78fc5b8cfd80b82d1e9f522d3db4c7703e4b560",
+      "model-00011-of-00014.safetensors": "ca406c8f3da58f26b7e243009f1bd1fa85b3c3432890712940335d9c560bd64b",
+      "model-00012-of-00014.safetensors": "9d4ef298f04e8b44a2a2467a9d0646bb4dab2605c5f2662e98ef1fa62aaaf6e8",
+      "model-00013-of-00014.safetensors": "d508219e378cdec3ecc92d2cc9c83a2a7688cd4b5b0305e6d38c8add9a93a4ec",
+      "model-00014-of-00014.safetensors": "d299279ef4a04d12c39e223cb2a138df0c80cb433fb250912359baf70a89d0a8",
+      "config.json": "3557fc92ef2dcc113c85e3eb1d0898d5d33aa866ac294e6682d587d7ca9498d4",
+      "tokenizer.json": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253",
+      "tokenizer_config.json": "a5ec5daab12ba090a90f3dd169c8f9c275557013a87b9c1258dc7cb497a35c86"
+    }
+  }
+}

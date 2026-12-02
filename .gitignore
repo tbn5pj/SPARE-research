@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.local/
+outputs/
+*.pt
+*.pth
+*.safetensors
+*.jsonl
+*.parquet
+external/
+*.arrow
+*.npz
+*.zip

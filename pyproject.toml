@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spare-recurrent"
+version = "0.1.0rc1"
+description = "Research implementation of fixed-subspace recurrent-state compression"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+cuda = ["triton==3.2.0", "transformers==5.9.0", "accelerate==1.13.0", "safetensors==0.7.0"]
+
+[project.scripts]
+spare = "spare.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spare = ["checkpoints.json"]

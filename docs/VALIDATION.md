@@ -1,6 +1,6 @@
-# Release-candidate validation
+# Release validation
 
-Validation ran on December 2, 2026, with PyTorch 2.6.0+cu124, CUDA 12.4, NVIDIA driver 550.54.14, Triton 3.2.0, Transformers 5.9.0, Python 3.10.20 and the pinned FLA revision. RTX A6000 devices were used for the GPU checks. The full checkpoints and archived State PCA bases were read from separately held snapshots and were excluded from packaging.
+The release checks were rerun on December 2, 2026, with PyTorch 2.6.0+cu124, CUDA 12.4, NVIDIA driver 550.54.14, Triton 3.2.0, Transformers 5.9.0, Python 3.10.20 and the pinned FLA revision. The GPU checks used RTX A6000 devices. The test harness loaded the full checkpoints and frozen State PCA bases from external snapshots.
 
 ## Operator and layout checks
 
@@ -15,19 +15,19 @@ The fixed fixture uses a 16-token prefix and one decode step, batch one. Split p
 
 | Checkpoint | Dense state bytes | U/H state bytes each | Largest split logit error | Largest split NRMSE | Graph vs eager, all modes |
 |---|---:|---:|---:|---:|---|
-| OLMo Hybrid 7B | 53,084,160 | 13,271,040 | 0.15625 | 0.01302 | Exact on the fixture |
+| OLMo Hybrid 7B | 53,084,160 | 13,271,040 | 0.15625 | 0.01127 | Exact on the fixture |
 | Granite H-Small Base | 150,994,944 | 37,748,736 | 0.31250 | 0.01836 | Exact on the fixture |
 
-The largest split figures cover Dense, H and U and include prefill and the first decode. OLMo's Dense prefill agreed with the unwrapped official model to 0.03125 max absolute logit difference and 0.000135 NRMSE. The full-rank OLMo identity control agreed with the Dense session to 0.078125 max absolute for prefill and 0.0625 for decode. The Granite identity control gave identical logits to the candidate's Dense session. Model states and logits were finite, repeated prefill was exact on the fixture, and tested comparisons retained the top token.
+The largest split figures cover Dense, H and U and include prefill and the first decode. OLMo's Dense prefill agreed with the unwrapped official model to 0.03125 max absolute logit difference and 0.000151 NRMSE. The full-rank OLMo identity control agreed with the Dense session to 0.09375 max absolute for prefill and 0.0625 for decode. The Granite identity control gave identical logits to the package's Dense session. Model states and logits were finite, repeated prefill was exact on the fixture, and tested comparisons retained the top token.
 
 Native Granite BF16 MoE/Mamba-2 equivalence remains open. Bitwise split invariance fails on the fixture in both backbones. The Granite research runner uses fused MoE and its own Triton recurrence in both Dense and compressed modes. A Transformers dependency diagnostic about external Mamba fast paths pertains to the unwrapped model. The candidate dispatch was exercised through both of its Triton layouts. Single-fixture checks do not establish broader batch invariance, accuracy or throughput.
 
-## Reproduction-path smoke tests
+## Earlier reproduction-path smoke tests
 
 - The pinned official generator produced two 4K RULER multi-key prompts. Dense, U24 and H24 evaluated both frozen prompts and official rescoring completed.
 - The pinned BASED/JRT crop, prompt and Contains scorer ran with a four-row SQuAD sample. The tokenizer-compatible synthetic association preparer generated two cases per retrieval depth.
 - Repeating the same two-prompt RULER invocation reused the accepted records. The performance driver detected shared GPU activity and rejected the timing run before loading model weights.
 - The first model test exposed a missing FLA transitive dependency in the test environment. An isolated installation of the pinned FLA base package and einops resolved it. A first RULER generation attempt exposed that its upstream launcher uses bare Python subprocesses. The adapter now prepends its active interpreter directory to the generator PATH. The pinned code then completed generation.
-- The full paper-quality matrix, 256-window recalibration for both models, A100 timings and peak-batch sweeps were outside this bounded validation. The provided matrix settings and benchmark recipes support independent evaluation. Smoke scores are execution checks and have no leaderboard interpretation.
+- Published paper v3 quality and A100 throughput come from the paper's experiment environment. Release validation measured correctness and state storage on RTX A6000. The full quality matrix, 256-window recalibration for both models, A100 timings and capacity sweeps remain outside this package's measured coverage. [Published results](https://arxiv.org/html/2611.07552v3#S4)
 
 Commands are in [Reproduce](REPRODUCE.md).

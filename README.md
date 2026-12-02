@@ -4,7 +4,7 @@ SPARE (State Projection for Accelerated Recurrent Execution) compresses recurren
 
 [Paper, arXiv v3](https://arxiv.org/abs/2611.07552v3) · [FLA RFC #1901](https://github.com/fla-org/flash-linear-attention/issues/1901) · [vLLM PR #69977](https://github.com/vllm-project/vllm/pull/69977)
 
-This release candidate is for local review. Publication and project licensing are pending. See [license review](docs/LICENSING.md).
+This is the public research implementation of *SPARE: State-Aware Recurrent Memory Compression for Efficient Hybrid Language Models*. The project-owned code and documentation are licensed under [MIT](LICENSE). Dependencies, checkpoints and data retain their respective terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Supported checkpoints
 
@@ -46,12 +46,15 @@ CUDA_VISIBLE_DEVICES="$GRANITE_GPUS" spare generate granite --checkpoint "$GRANI
 
 For SPARE-U, use `--mode uniform --basis "$OLMO_STATE_PCA"`. For SPARE-H, use `--mode heterogeneous` and either an embedded rank map from calibration or `--ranks ranks.json`. Both use the same ordered State PCA vectors. Add `--graph` for fixed-shape graph decode. The [reproduction guide](docs/REPRODUCE.md) covers both models, artifact checks, calibration, RULER, Contains Accuracy, synthetic retrieval and full-model timing.
 
+## Paper results and package validation
+
+Paper v3 reports up to 2.00× peak full-model decode throughput on NVIDIA A100 40 GB GPUs at 4× recurrent-state compression. Those throughput measurements and the full quality tables come from the paper's experiment environment. This package has independently passed operator and bounded model correctness checks on RTX A6000 hardware, including the 4× recurrent-state allocation. A100 throughput, peak batch capacity and the full quality tables have yet to be reproduced with this package. [Paper v3, sections 4.1–4.4](https://arxiv.org/html/2611.07552v3#S4) · [Package validation](docs/VALIDATION.md)
+
 ## Limitations
 
 - SPARE is lossy. Quality depends on rank, calibration, model and task. Some multi-key and long-context tasks lose accuracy at 4× compression.
 - The runtime targets inference on the two listed NoPE checkpoints. It supports fixed batches of equal-length, unpadded inputs. Backward passes, training, serving concurrency, speculative decoding and general checkpoint conversion are unsupported.
 - BF16 outputs can change with prefill chunking. Granite also has backend-dependent MoE and Mamba-2 numerical behavior. The package uses the independent research kernels and fused MoE path. See [validation](docs/VALIDATION.md) for the comparison limits.
-- The candidate was tested on RTX A6000. The paper’s A100 throughput and full quality tables have separate provenance.
 - Checkpoints, raw data, tokenized cohorts and calibration tensors are acquired or generated separately under their respective terms.
 
 ## Layout

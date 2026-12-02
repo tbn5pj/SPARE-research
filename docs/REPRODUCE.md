@@ -28,7 +28,7 @@ CUDA_VISIBLE_DEVICES="$OLMO_GPU" spare calibrate olmo --checkpoint "$OLMO_DIR" -
 CUDA_VISIBLE_DEVICES="$GRANITE_GPUS" spare calibrate granite --checkpoint "$GRANITE_DIR" --inputs outputs/granite_train.jsonl --output outputs/granite_state.pt
 ```
 
-The default run uses 256 windows and three checkpoints per window. Use `--windows 1` only for a smoke test. Each calibration artifact contains the ordered eigenvectors, spectrum and generated ranks. To reproduce a different mean rank, supply `--mean-rank`, or supply a compatible integer rank map via the inference CLI. `--basis-sha256` checks the actual file. The paper configuration records historical basis and rank hashes for authorized holders to verify. Freshly computed eigenvectors and BF16 trajectories can differ by math library or backend. Compare identities and ranks explicitly. Exact paper basis files and original held-out membership lists require separate artifact approval.
+The default run uses 256 windows and three checkpoints per window. Use `--windows 1` only for a smoke test. Each calibration artifact contains the ordered eigenvectors, spectrum and generated ranks. To reproduce a different mean rank, supply `--mean-rank`, or supply a compatible integer rank map via the inference CLI. `--basis-sha256` checks the actual file. The paper configuration records historical basis and rank hashes for comparison. Freshly computed eigenvectors and BF16 trajectories can differ by math library or backend. Compare identities and ranks explicitly. Exact paper basis files and original held-out membership lists are external to the code release.
 
 ## Correctness checks
 
@@ -103,4 +103,4 @@ CUDA_VISIBLE_DEVICES="$GRANITE_GPUS" spare benchmark granite --checkpoint "$GRAN
   --batch 8 --prefix 128 --steps 64 --repeats 3 --graph --output outputs/granite_b8_u32.json
 ```
 
-Run Dense and compressed methods at each batch on the same hardware. Record OOMs separately. Use the largest observed median for each method to calculate peak decode speedup. Report matched-batch speedup separately. The package omits the private batch-capacity scheduler and paper A100 timing harness. Its fixed-batch driver provides a comparable workload, with its own cache management and runtime overhead. The historical results are a separate reference.
+Run Dense and compressed methods at each batch on the same hardware. Record OOMs separately. Use the largest observed median for each method to calculate peak decode speedup. Report matched-batch speedup separately. This package has a fixed-batch driver with its own cache management and runtime overhead. Cite the paper's A100 throughput separately from measurements collected with this driver.

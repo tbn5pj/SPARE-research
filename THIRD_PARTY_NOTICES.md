@@ -1,5 +1,7 @@
 # Third-party notices
 
+The [SPARE MIT license](LICENSE) covers SPARE-owned code and documentation. Upstream licenses and notices govern their respective software, model weights, tokenizer assets and datasets.
+
 - [Flash Linear Attention](https://github.com/fla-org/flash-linear-attention/tree/3995fd79a49210e1f1cb0b90b3bf3df9fef63707) is an external MIT-licensed dependency. The Dense GDN wrapper uses its kernel launch ABI. See the [full FLA license](notices/FLASH_LINEAR_ATTENTION_LICENSE).
 - [PyTorch](https://github.com/pytorch/pytorch), [Triton](https://github.com/triton-lang/triton), [Transformers](https://github.com/huggingface/transformers), [Accelerate](https://github.com/huggingface/accelerate), [Hugging Face Hub](https://github.com/huggingface/huggingface_hub) and [Safetensors](https://github.com/huggingface/safetensors) are installed separately under upstream terms. PyTorch is BSD-style, Triton is MIT, and the listed Hugging Face libraries use Apache-2.0.
 - [NVIDIA RULER](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a) and the [BASED/JRT evaluation harness](https://github.com/HazyResearch/prefix-linear-attention/tree/7490f22bda3e38dc057bcbaffe6bdb09b4d475e6) run from user-supplied, pinned checkouts. Their source and datasets remain subject to their applicable notices. The evaluator uses the pinned upstream scorer definitions.

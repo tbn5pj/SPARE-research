@@ -26,6 +26,7 @@ Native Granite BF16 MoE/Mamba-2 equivalence remains open. Bitwise split invarian
 
 - The pinned official generator produced two 4K RULER multi-key prompts. Dense, U24 and H24 evaluated both frozen prompts and official rescoring completed.
 - The pinned BASED/JRT crop, prompt and Contains scorer ran with a four-row SQuAD sample. The tokenizer-compatible synthetic association preparer generated two cases per retrieval depth.
+- Repeating the same two-prompt RULER invocation reused the accepted records. The performance driver detected shared GPU activity and rejected the timing run before loading model weights.
 - The first model test exposed a missing FLA transitive dependency in the test environment. An isolated installation of the pinned FLA base package and einops resolved it. A first RULER generation attempt exposed that its upstream launcher uses bare Python subprocesses. The adapter now prepends its active interpreter directory to the generator PATH. The pinned code then completed generation.
 - The full paper-quality matrix, 256-window recalibration for both models, A100 timings and peak-batch sweeps were outside this bounded validation. The provided matrix settings and benchmark recipes support independent evaluation. Smoke scores are execution checks and have no leaderboard interpretation.
 
